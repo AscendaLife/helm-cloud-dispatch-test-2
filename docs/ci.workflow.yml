@@ -1,0 +1,39 @@
+name: CI
+
+# 04.2 版本控制 / CI-CD：每次 push 与 PR 都跑类型检查 + 测试 + 安全审计。
+# 是"防回归闭环"的机器闸门：strict 类型 + 单测在合并前必须全绿。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 类型检查（TS strict 兜底）
+        run: npm run typecheck
+
+      - name: 单元测试
+        run: npm test
+
+      - name: 端到端演示（真实跑一遍主路径）
+        run: npm run demo
+
+      - name: 安全审计（依赖漏洞）
+        run: npm audit --audit-level=high

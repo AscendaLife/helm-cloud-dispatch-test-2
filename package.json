@@ -1,0 +1,28 @@
+{
+  "name": "helm-cloud-dispatch-test-2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "云端派工引擎 —— 验证 Helm 端到端零手动配置的可运行功能模块",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "demo": "node src/demo.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "keywords": [
+    "dispatch",
+    "scheduling",
+    "helm",
+    "zero-config"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "typescript": "^5.6.0"
+  }
+}
